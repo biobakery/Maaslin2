@@ -879,7 +879,7 @@ Maaslin2 <-
         # Filter data based on variance #
         #################################
         
-        vars <- apply(filtered_data, 2, var)
+        vars <- apply(filtered_data, 2, stats::var)
         variance_filtered_data <- filtered_data[, which(vars > min_variance), drop = FALSE]
         variance_filtered_features <- ncol(filtered_data) - ncol(variance_filtered_data)
         logging::loginfo("Total filtered features with variance filtering: %d", variance_filtered_features)
